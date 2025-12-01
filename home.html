@@ -1,0 +1,305 @@
+<!-- Full updated portfolio in yellow+black theme with animations -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Video Editor Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+    *{
+        margin:0; padding:0; box-sizing:border-box;
+        font-family:'Montserrat', sans-serif;
+    }
+    body{
+        background:#000;
+        color:#fff;
+        overflow-x:hidden;
+    }
+    /* Navbar */
+    nav{
+        width:100%;
+        padding:20px 40px;
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        position:fixed;
+        top:0; left:0;
+        background:#000000cc;
+        backdrop-filter: blur(10px);
+        z-index:1000;
+    }
+    nav h1{
+        font-size:34px;
+        font-weight:900;
+        color:#FFD700;
+        letter-spacing:2px;
+    }
+    nav ul{
+        display:flex;
+        gap:40px;
+    }
+    nav ul li{
+        list-style:none;
+        font-size:20px;
+        cursor:pointer;
+        transition:0.3s;
+    }
+    nav ul li:hover{ color:#FFD700; }
+
+    /* PAGE TRANSITION OVERLAY */
+    #overlay{
+        position:fixed;
+        top:0; left:0;
+        width:100%; height:100%;
+        background:#FFD700;
+        transform:translateY(100%);
+        transition:0.6s ease-in-out;
+        z-index:2000;
+    }
+    .show-overlay{ transform:translateY(0%); }
+
+    section{ min-height:100vh; padding:120px 50px; }
+
+    /* Landing Page */
+    #home{
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+    }
+    #home .text{
+        max-width:50%;
+        animation:slideIn 1.2s ease;
+    }
+    @keyframes slideIn{
+        from{opacity:0; transform:translateY(40px);} to{opacity:1; transform:translateY(0);}
+    }
+    #home h2{
+        font-size:60px;
+        font-weight:900;
+        color:#FFD700;
+        letter-spacing:3px;
+    }
+    #home p{
+        margin-top:20px;
+        font-size:20px;
+        line-height:1.5;
+    }
+    #home img{
+        width:330px;
+        border-radius:20px;
+        animation: floatImg 4s infinite ease-in-out;
+    }
+    @keyframes floatImg{
+        0%{ transform:translateY(0); }
+        50%{ transform:translateY(-15px); }
+        100%{ transform:translateY(0); }
+    }
+
+    /* CLIENT WORK (15 reels slider slow + hover) */
+    .slider{
+        display:flex;
+        gap:20px;
+        overflow-x:auto;
+        scroll-behavior:smooth;
+        padding-bottom:20px;
+    }
+    .slider::-webkit-scrollbar{ display:none; }
+    .reel{
+        min-width:180px;
+        height:320px;
+        background:#111;
+        border:2px solid #FFD700;
+        border-radius:16px;
+        overflow:hidden;
+        transition:0.3s;
+    }
+    .reel video{
+        width:100%; height:100%; object-fit:cover;
+    }
+    .reel:hover{
+        transform:scale(1.06);
+        border-color:#fff;
+    }
+
+    /* ABOUT SECTION */
+    #about h1{
+        font-size:50px;
+        font-weight:900;
+        color:#FFD700;
+    }
+    #about p{
+        margin-top:20px;
+        font-size:22px;
+        max-width:700px;
+        line-height:1.7;
+    }
+    #about iframe{
+        margin-top:40px;
+        width:420px; height:250px;
+        border-radius:16px;
+        border:3px solid #FFD700;
+    }
+
+    /* BEST WORK SLIDER */
+    #best h1{
+        font-size:55px;
+        color:#FFD700;
+        font-weight:900;
+        text-shadow:0 0 20px #FFD700;
+    }
+    #best h3{
+        margin-top:10px;
+        font-size:22px;
+        opacity:0.8;
+    }
+
+    /* GRAPHICS DESIGNS */
+    .design{
+        min-width:250px;
+        height:280px;
+        border-radius:16px;
+        overflow:hidden;
+        border:2px solid #FFD700;
+        background:#111;
+        transition:0.4s;
+    }
+    .design img{
+        width:100%; height:100%; object-fit:cover;
+    }
+    .design:hover{
+        transform:scale(1.08);
+        box-shadow:0 0 25px #FFD700;
+    }
+
+    /* TESTIMONIALS */
+    .test{
+        min-width:260px;
+        background:#111;
+        padding:20px;
+        border-radius:16px;
+        border:2px solid #FFD700;
+        transition:0.3s;
+    }
+    .test:hover{
+        transform:scale(1.05);
+    }
+    .rating{ color:#FFD700; font-size:22px; }
+    .insta{
+        color:#FFD700;
+        text-decoration:none;
+        font-size:18px;
+    }
+</style>
+</head>
+<body>
+<div id="overlay"></div>
+
+<nav>
+    <h1>MY EDITS</h1>
+    <ul>
+        <li onclick="go('home')">Home</li>
+        <li onclick="go('client')">Client Work</li>
+        <li onclick="go('about')">About</li>
+        <li onclick="go('best')">Best Edits</li>
+        <li onclick="go('graphics')">Graphics</li>
+        <li onclick="go('testimonials')">Reviews</li>
+    </ul>
+</nav>
+
+<section id="home">
+    <div class="text">
+        <h2>TOP VIDEO EDITOR</h2>
+        <p>Editing high–quality reels, cinematic videos & influencer content with advanced transitions, effects, and storytelling.</p>
+    </div>
+    <img src="User.jpg" alt="User Photo">
+</section>
+
+<section id="client">
+    <h1 style="color:#FFD700; font-size:45px;">Client Works</h1><br>
+    <div class="slider">
+        <!-- 15 reel cards placeholder -->
+        <div class="reel"><video src="/video/Client01.mp4" muted loop></video></div>
+        <div class="reel"><video src="/video/Client02.MP4" muted loop></video></div>
+        <div class="reel"><video src="/video/Client03.MP4" muted loop></video></div>
+        <div class="reel"><video src="/video/Client04.MP4" muted loop></video></div>
+        <div class="reel"><video src="" muted loop></video></div>
+        <div class="reel"><video src="" muted loop></video></div>
+        <div class="reel"><video src="" muted loop></video></div>
+        <div class="reel"><video src="" muted loop></video></div>
+        <div class="reel"><video src="" muted loop></video></div>
+        <div class="reel"><video src="" muted loop></video></div>
+        <div class="reel"><video src="" muted loop></video></div>
+        <div class="reel"><video src="" muted loop></video></div>
+        <div class="reel"><video src="" muted loop></video></div>
+        <div class="reel"><video src="" muted loop></video></div>
+        <div class="reel"><video src="" muted loop></video></div>
+    </div>
+</section>
+
+<section id="about">
+    <h1>About Me</h1>
+    <p>I am a professional video editor specializing in cinematic reels, VFX transitions, color grading, and storytelling. With years of experience working with influencers, brands, and creators, I deliver high–quality edits with speed and creativity.</p>
+    <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" allowfullscreen></iframe>
+</section>
+
+<section id="best">
+    <h1>BEST EDITING</h1>
+    <h3>Work with Top Influencers</h3><br>
+    <div class="slider">
+        <div class="reel"><video muted loop></video></div>
+        <div class="reel"><video muted loop></video></div>
+        <div class="reel"><video muted loop></video></div>
+        <div class="reel"><video muted loop></video></div>
+        <div class="reel"><video muted loop></video></div>
+        <div class="reel"><video muted loop></video></div>
+        <div class="reel"><video muted loop></video></div>
+        <div class="reel"><video muted loop></video></div>
+        <div class="reel"><video muted loop></video></div>
+        <div class="reel"><video muted loop></video></div>
+    </div>
+</section>
+
+<section id="graphics">
+    <h1 style="color:#FFD700; font-size:45px;">Graphic & Poster Designs</h1><br>
+    <div class="slider">
+        <div class="design"><img src="https://via.placeholder.com/250x280"></div>
+        <div class="design"><img src="https://via.placeholder.com/250x280"></div>
+        <div class="design"><img src="https://via.placeholder.com/250x280"></div>
+        <div class="design"><img src="https://via.placeholder.com/250x280"></div>
+        <div class="design"><img src="https://via.placeholder.com/250x280"></div>
+        <div class="design"><img src="https://via.placeholder.com/250x280"></div>
+        <div class="design"><img src="https://via.placeholder.com/250x280"></div>
+        <div class="design"><img src="https://via.placeholder.com/250x280"></div>
+        <div class="design"><img src="https://via.placeholder.com/250x280"></div>
+        <div class="design"><img src="https://via.placeholder.com/250x280"></div>
+        <div class="design"><img src="https://via.placeholder.com/250x280"></div>
+        <div class="design"><img src="https://via.placeholder.com/250x280"></div>
+        <div class="design"><img src="https://via.placeholder.com/250x280"></div>
+        <div class="design"><img src="https://via.placeholder.com/250x280"></div>
+        <div class="design"><img src="https://via.placeholder.com/250x280"></div>
+    </div>
+</section>
+
+<section id="testimonials">
+    <h1 style="color:#FFD700; font-size:45px;">Testimonials</h1><br>
+    <div class="slider">
+        <div class="test"><p>"Outstanding editing! Fast delivery & amazing quality."</p><br><div class="rating">★★★★★</div><br><a class="insta" href="#">@client1</a></div>
+        <div class="test"><p>"Perfect reels! Highly recommended."</p><br><div class="rating">★★★★★</div><br><a class="insta" href="#">@editor_pro</a></div>
+        <div class="test"><p>"Truly professional work & smooth transitions."</p><br><div class="rating">★★★★★</div><br><a class="insta" href="#">@brandwork</a></div>
+        <div class="test"><p>"One of the best editors I’ve worked with."</p><br><div class="rating">★★★★★</div><br><a class="insta" href="#">@creatorX</a></div>
+    </div>
+</section>
+
+<script>
+function go(id){
+    const overlay = document.getElementById("overlay");
+    overlay.classList.add("show-overlay");
+    setTimeout(()=>{
+        location.href = `#${id}`;
+        overlay.classList.remove("show-overlay");
+    },500);
+}
+</script>
+</body>
+</html>
